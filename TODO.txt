@@ -1,0 +1,14 @@
+TODO 
+-----------------------------------------------------------------------------Update 10/12/2006------
+
+Priority:
+
+    0 - Send fax to multiple fax insert into "to:" "CC:" on "CCN:" like List of destination
+
+    1 - Send Email with multiple PDF on attachment for create single document multipage, for send 
+	this to single fax number.
+
+    2 - Send Email with attachment of different type (Image, picture, barcode, ps, eccc.....) and 
+	convert this to ps file for sending on Hylafax.
+
+

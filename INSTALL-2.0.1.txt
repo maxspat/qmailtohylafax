@@ -1,0 +1,89 @@
+Licence
+-----------------
+
+Made on Ess Srl Italy 
+Licence is GPL for usage, develop, and redistribution. 
+
+
+Hardware
+-----------------
+
+    * Server linux with install Qmail as faxmachine (local DNS name fax.domainname )
+    * install on this server hylafax
+    * install modemFax (US-Robotics ) and start test procedure
+
+Software
+-----------------
+
+	* Qmail ( lsta version an patch )
+	* Mime encode/decode
+	* uuencode
+	* pdf2ps
+	* pdftops
+
+Introduction
+-----------------
+
+I have develop gateway programm for convert Email with attachment of PDF 
+file on fax and start send of this with hylafax.
+
+For send your EmailFax you attach on Email one PDF with multiple page 
+into( multiple PDF on attachment is on development) and write number with this syntax:
+
+a: fax-0076-782-2xxxxx@fax
+Subject: fax to audi-develop order C8931
+
+Installation
+-----------------
+
+On Your qmail on user fax user .qmail for receive and convert into TIFF CCITT 
+image fro fax the gateway script on perl upload below.
+
+# cat .qmail-fax-default
+| ./gateway-qmail2fax.pl
+
+with right show this:
+
+# ls -las .qmail-fax-default
+4 -rw-r--r-- 1 vpopmail vchkpw 25 Jul 21 2005 .qmail-fax-default
+
+For receive on you mail server insert into this file Email of account enable for receive Email with Fax convert on PDF. I have convert on bold size variation of file ( remenber fisrt modify copy this file for save old version)
+
+Edit: /var/spool/fax/bin/faxrcvd
+
+...
+# These settings may not be present in setup.cache if user upgraded and
+# didn't re-run faxsetup; we set them before calling setup.cache for
+# backward compatibility.
+ENCODING=base64
+MIMENCODE=mimencode
+TTYCMD=tty
+UUENCODE=uuencode
+. etc/setup.cache
+INFO=$SBIN/faxinfo
+FAX2PS=$TIFFBIN/fax2ps
+TIFF2PS=tiff2ps
+PS2PDF=ps2pdf
+TOADDR=info[@SPAM_remove_this]esssrl.it
+FROMADDR=faxmaster
+TIFFINFO=tiffinfo
+NOTIFY_FAXMASTER=always
+...
+#
+# Permit various types of attachment types: ps, tif, pdf
+# Note that non-ASCII filetypes require an encoder.
+# pdf requires tiff2ps and ps2pdf
+#
+FILETYPE=pdf
+SENDTO=info[@SPAM_remove_this]esssrl.it
+...
+# HOSTNAME=`omega.ess.prv`
+PORT=4559
+
+
+
+Support
+-----------------------------
+
+Bugs? difficult to install? tecnical support is available beetwen:
+mcmax@lisp.it
